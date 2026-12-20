@@ -1,16 +1,16 @@
 {
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "OpenCode plugin setup CLI for configurable LiteLLM proxies",
   "homepage": "https://github.com/Noser-Engineering/opencode-plugin-neuron",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Noser-Engineering/opencode-plugin-neuron/releases/download/v0.9.1/opencode-neuron-windows-x64.exe#/opencode-neuron.exe",
-      "hash": "6b86bed8e0b6360e6d56dd1218f553a3e58af0f4e20f2b7122bf30ca1296a691"
+      "url": "https://github.com/Noser-Engineering/opencode-plugin-neuron/releases/download/v0.10.0/opencode-neuron-windows-x64.exe#/opencode-neuron.exe",
+      "hash": "416217aa70520e174183147c91599b8d3a475cd5b3a2ea23d35442f414310292"
     },
     "arm64": {
-      "url": "https://github.com/Noser-Engineering/opencode-plugin-neuron/releases/download/v0.9.1/opencode-neuron-windows-arm64.exe#/opencode-neuron.exe",
-      "hash": "ead58cace09faeaa4881f8b22dae62e45bdced12a84aad8e89c4e49aced61976"
+      "url": "https://github.com/Noser-Engineering/opencode-plugin-neuron/releases/download/v0.10.0/opencode-neuron-windows-arm64.exe#/opencode-neuron.exe",
+      "hash": "8a06e4d58962d12f065d122c36e7b8c3d78215e044758538b2e0a9f6eb9b8df4"
     }
   },
   "bin": "opencode-neuron.exe"
