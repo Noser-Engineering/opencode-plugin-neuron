@@ -82,4 +82,8 @@ describe("toModelInfo", () => {
     expect(toModelInfo({ id: "Claude Opus 5.5", providers: ["anthropic"] }, "p").package).toBe(ANTHROPIC_API_PACKAGE_V2)
     expect(ANTHROPIC_API_PACKAGE_V2).toBe("@opencode/ai/providers/anthropic")
   })
+
+  it("prefers the Anthropic package over a responses mode", () => {
+    expect(toModelInfo({ id: "c", mode: "responses", providers: ["anthropic"] }, "p").package).toBe(ANTHROPIC_API_PACKAGE_V2)
+  })
 })

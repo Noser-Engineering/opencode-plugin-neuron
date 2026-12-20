@@ -13,8 +13,8 @@ import type { V2ModelCost, V2ModelInfo } from "./context.js"
  *
  * Mirrors `toModelConfig` for v1 with the differences v2 forces: `limit` and
  * `cost` are mandatory (defaults and an empty array stand in), capability
- * flags move into `capabilities`, and the Responses-API override is a
- * `package` on the model instead of `provider.npm`. Deprecated aliases never
+ * flags move into `capabilities`, and the Responses-API and Anthropic overrides
+ * are a `package` on the model instead of `provider.npm`. Deprecated aliases never
  * reach this function; `applyModelInfo` has already dropped them.
  */
 export function toModelInfo(model: LiteLLMModel, providerID: string): V2ModelInfo {
