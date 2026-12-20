@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed: Claude models use the Anthropic Messages API
+
+Models whose `/model_group/info` entry lists `anthropic` as a provider now get the Anthropic adapter (`@ai-sdk/anthropic` on OpenCode 1.x, `@opencode/ai/providers/anthropic` on 2.x) instead of chat completions. Prompt caching and thinking come through natively. It works against LiteLLM and the NeuronGateway, both of which serve `/v1/messages`. The adapter follows the provider, so it also wins over a `responses` mode.
+
 ## 0.9.1
 
 ### Fixed: 0.9.0 disabled the whole plugin on OpenCode 2.2

@@ -1,4 +1,10 @@
-import { DEFAULT_CONTEXT_LIMIT, DEFAULT_OUTPUT_LIMIT, RESPONSES_API_PACKAGE_V2 } from "../constants.js"
+import {
+  ANTHROPIC_API_PACKAGE_V2,
+  DEFAULT_CONTEXT_LIMIT,
+  DEFAULT_OUTPUT_LIMIT,
+  RESPONSES_API_PACKAGE_V2,
+} from "../constants.js"
+import { isAnthropicModel } from "../discovery.js"
 import type { LiteLLMModel } from "../types.js"
 import type { V2ModelCost, V2ModelInfo } from "./context.js"
 
@@ -39,6 +45,7 @@ export function toModelInfo(model: LiteLLMModel, providerID: string): V2ModelInf
       : []
 
   const isResponsesAPI = model.mode?.toLowerCase() === "responses"
+  const adapter = isAnthropicModel(model) ? ANTHROPIC_API_PACKAGE_V2 : isResponsesAPI ? RESPONSES_API_PACKAGE_V2 : undefined
 
   return {
     id: model.id,
@@ -46,7 +53,7 @@ export function toModelInfo(model: LiteLLMModel, providerID: string): V2ModelInf
     providerID,
     name: model.id,
     ...(model.family !== undefined ? { family: model.family } : {}),
-    ...(isResponsesAPI ? { package: RESPONSES_API_PACKAGE_V2 } : {}),
+    ...(adapter ? { package: adapter } : {}),
     capabilities: { tools: model.supports_function_calling ?? true, input, output: ["text"] },
     variants: [],
     time: { released: model.released ?? 0 },

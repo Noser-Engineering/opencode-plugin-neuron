@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { DEFAULT_CONTEXT_LIMIT, DEFAULT_OUTPUT_LIMIT, RESPONSES_API_PACKAGE_V2 } from "../../src/constants.js"
+import { ANTHROPIC_API_PACKAGE_V2, DEFAULT_CONTEXT_LIMIT, DEFAULT_OUTPUT_LIMIT, RESPONSES_API_PACKAGE_V2 } from "../../src/constants.js"
 import { toModelInfo } from "../../src/v2/model.js"
 
 describe("toModelInfo", () => {
@@ -76,5 +76,10 @@ describe("toModelInfo", () => {
   it("switches Responses-API models to the openai adapter", () => {
     expect(toModelInfo({ id: "gpt-5", mode: "responses" }, "p").package).toBe(RESPONSES_API_PACKAGE_V2)
     expect(toModelInfo({ id: "gpt-4", mode: "chat" }, "p")).not.toHaveProperty("package")
+  })
+
+  it("uses the Anthropic package for an anthropic model", () => {
+    expect(toModelInfo({ id: "Claude Opus 5.5", providers: ["anthropic"] }, "p").package).toBe(ANTHROPIC_API_PACKAGE_V2)
+    expect(ANTHROPIC_API_PACKAGE_V2).toBe("@opencode/ai/providers/anthropic")
   })
 })
