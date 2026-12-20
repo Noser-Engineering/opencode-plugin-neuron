@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 ### Changed: Claude models use the Anthropic Messages API
 
