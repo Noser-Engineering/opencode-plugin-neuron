@@ -1,4 +1,4 @@
-import { RESPONSES_API_NPM } from "./constants.js"
+import { ANTHROPIC_API_NPM, RESPONSES_API_NPM } from "./constants.js"
 import type { CacheCosts, LiteLLMModel, ModelConfig, ModelDisplay, ModelInfo } from "./types.js"
 
 interface DiscoveryOptions {
@@ -100,6 +100,11 @@ function parseModel(value: unknown): LiteLLMModel | undefined {
   }
 }
 
+/** Whether `/model_group/info` lists Anthropic among the alias's upstream providers. */
+export function isAnthropicModel(model: LiteLLMModel): boolean {
+  return model.providers?.some((provider) => provider.toLowerCase() === "anthropic") ?? false
+}
+
 /**
  * One entry of `GET /v1/model_group/info`.
  *
@@ -122,10 +127,14 @@ function parseModelGroup(value: unknown): LiteLLMModel | undefined {
   const supportsPdfInput = optionalBoolean(item.supports_pdf_input)
   const inputCost = costPerMillion(item.input_cost_per_token)
   const outputCost = costPerMillion(item.output_cost_per_token)
+  const providers = Array.isArray(item.providers)
+    ? item.providers.filter((provider): provider is string => typeof provider === "string")
+    : []
 
   return {
     id,
     ...(typeof item.mode === "string" ? { mode: item.mode } : {}),
+    ...(providers.length > 0 ? { providers } : {}),
     ...(maxInputTokens ? { max_input_tokens: maxInputTokens } : {}),
     ...(maxOutputTokens ? { max_output_tokens: maxOutputTokens } : {}),
     ...(supportsFunctionCalling !== undefined ? { supports_function_calling: supportsFunctionCalling } : {}),
@@ -397,6 +406,11 @@ export function toModelConfig(model: LiteLLMModel): ModelConfig {
   // a mix of both modes under the same proxy.
   const isResponsesAPI = model.mode?.toLowerCase() === "responses"
 
+  // Claude speaks the Messages API natively, which keeps prompt caching and
+  // thinking intact; the adapter follows the upstream provider, not the mode,
+  // so it wins over a responses-mode override.
+  const adapter = isAnthropicModel(model) ? ANTHROPIC_API_NPM : isResponsesAPI ? RESPONSES_API_NPM : undefined
+
   return {
     name: model.id,
     ...(model.supports_function_calling !== undefined ? { tool_call: model.supports_function_calling } : {}),
@@ -405,6 +419,6 @@ export function toModelConfig(model: LiteLLMModel): ModelConfig {
     ...(cost ? { cost } : {}),
     ...(context && output ? { limit: { context, output } } : {}),
     ...(input.length > 1 ? { modalities: { input, output: ["text"] as Array<"text"> } } : {}),
-    ...(isResponsesAPI ? { provider: { npm: RESPONSES_API_NPM } } : {}),
+    ...(adapter ? { provider: { npm: adapter } } : {}),
   }
 }

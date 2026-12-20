@@ -24,6 +24,14 @@ export const PROVIDER_NPM = "@ai-sdk/openai-compatible"
  * genuinely being done, so OpenCode ends the agent loop early.
  */
 export const RESPONSES_API_NPM = "@ai-sdk/openai"
+/**
+ * OpenCode's adapter for `/v1/messages`. Claude through chat completions
+ * loses what only the Messages API carries: prompt-cache breakpoints
+ * (`cache_control`) and extended thinking blocks are flattened or dropped by
+ * the OpenAI-shaped translation. LiteLLM and the NeuronGateway both serve
+ * `/v1/messages`, so the model only needs a different adapter.
+ */
+export const ANTHROPIC_API_NPM = "@ai-sdk/anthropic"
 export const CONFIG_SCHEMA = "https://opencode.ai/config.json"
 
 /** OpenCode 2.x plugin id, shown in `opencode plugin list`. */
@@ -31,6 +39,8 @@ export const PLUGIN_ID = "neuron"
 /** OpenCode 2.x adapters. v2 moved the AI SDK adapters into its own package. */
 export const PROVIDER_PACKAGE_V2 = "@opencode/ai/providers/openai-compatible"
 export const RESPONSES_API_PACKAGE_V2 = "@opencode/ai/providers/openai"
+/** The v2 counterpart of `ANTHROPIC_API_NPM`. */
+export const ANTHROPIC_API_PACKAGE_V2 = "@opencode/ai/providers/anthropic"
 /**
  * OpenCode 2.x requires `limit` on every model. These stand in when the proxy
  * reports nothing: 128k is the common context size today, and 32k output

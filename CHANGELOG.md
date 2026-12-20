@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed: Claude models use the Anthropic Messages API
+
+Models whose `/model_group/info` entry lists `anthropic` as a provider now get the Anthropic adapter (`@ai-sdk/anthropic` on OpenCode 1.x, `@opencode/ai/providers/anthropic` on 2.x) instead of chat completions. Thinking blocks and prompt caching pass through natively when a thinking variant is used. It works against LiteLLM and the NeuronGateway, both of which serve `/v1/messages`. The adapter follows the provider, so it also wins over a `responses` mode. Keys need the `/v1/messages` route (LiteLLM: `llm_api_routes` or `anthropic_routes`); without it requests for Claude models are rejected. On OpenCode 1.x the reasoning variants offered for Claude models change from reasoning-effort levels to Anthropic thinking variants (high/max), so an agent pinned to `low` or `medium` loses that setting.
+
 ## 0.9.1
 
 ### Fixed: 0.9.0 disabled the whole plugin on OpenCode 2.2

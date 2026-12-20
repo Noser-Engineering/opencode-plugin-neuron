@@ -92,6 +92,25 @@ describe("discoverModels via /model_group/info", () => {
     expect(toModelConfig(models[0]!).cost).toEqual({ input: 3, output: 15, cache_read: 3, cache_write: 3 })
   })
 
+  it("reads the providers of a group and ignores anything that is not a string list", async () => {
+    const fetchMock = routedFetch({
+      modelGroup: () =>
+        jsonResponse({
+          data: [
+            { model_group: "claude-a", providers: ["anthropic", 1, null] },
+            { model_group: "claude-b", providers: "anthropic" },
+            { model_group: "claude-c", providers: [1, null] },
+          ],
+        }),
+    })
+
+    const [a, b, c] = await discover(fetchMock)
+
+    expect(a!.providers).toEqual(["anthropic"])
+    expect(b).not.toHaveProperty("providers")
+    expect(c).not.toHaveProperty("providers")
+  })
+
   it("keeps a free model's zero price instead of dropping it", async () => {
     const fetchMock = routedFetch({
       modelGroup: () =>
@@ -426,6 +445,16 @@ describe("toModelConfig", () => {
     expect(toModelConfig({ id: "gpt-5.6-luna", mode: "responses" }).provider).toEqual({
       npm: "@ai-sdk/openai",
     })
+  })
+
+  it("routes an anthropic model through the Anthropic adapter", () => {
+    expect(toModelConfig({ id: "Claude Opus 5.5", providers: ["anthropic"] }).provider).toEqual({
+      npm: "@ai-sdk/anthropic",
+    })
+    expect(toModelConfig({ id: "c", mode: "responses", providers: ["Anthropic"] }).provider).toEqual({
+      npm: "@ai-sdk/anthropic",
+    })
+    expect(toModelConfig({ id: "gpt", providers: ["azure"] }).provider).toBeUndefined()
   })
 
   it("matches mode case-insensitively", () => {

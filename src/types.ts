@@ -23,6 +23,8 @@ export interface LiteLLMModel {
   owned_by?: string
   litellm_provider?: string
   mode?: string
+  /** Upstream providers behind the alias, from `/model_group/info`. */
+  providers?: string[]
   max_tokens?: number
   max_input_tokens?: number
   max_output_tokens?: number
@@ -83,7 +85,7 @@ export interface ModelConfig {
     input?: Array<"text" | "image" | "pdf">
     output?: Array<"text">
   }
-  /** Overrides the provider's adapter for this one model; see RESPONSES_API_NPM. */
+  /** Overrides the provider's adapter for this one model; see RESPONSES_API_NPM and ANTHROPIC_API_NPM. */
   provider?: {
     npm: string
   }
